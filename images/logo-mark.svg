@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Interlinks Services">
+  <defs>
+    <clipPath id="top"><rect x="16" y="6" width="16" height="16"/></clipPath>
+  </defs>
+  <!-- verigă stânga: oțel / tehnic -->
+  <rect x="3" y="14" width="27" height="20" rx="10" fill="none" stroke="#0F2A44" stroke-width="5"/>
+  <!-- verigă dreapta: căldură -->
+  <rect x="18" y="14" width="27" height="20" rx="10" fill="none" stroke="#F0642A" stroke-width="5"/>
+  <!-- împletire: veriga stângă trece peste cea dreaptă în partea de sus -->
+  <rect x="3" y="14" width="27" height="20" rx="10" fill="none" stroke="#0F2A44" stroke-width="5" clip-path="url(#top)"/>
+</svg>

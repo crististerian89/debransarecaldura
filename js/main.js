@@ -48,7 +48,9 @@
     update();
   }
 
-  // Formular cerere ofertă: validare + trimitere prin email (site static, fără server)
+  // Formular cerere ofertă: validare + trimitere pe email prin FormSubmit (site static, fără server).
+  // După activare, adresa de email se poate înlocui cu codul aleatoriu primit de la FormSubmit.
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/contact@debransaricaldura.ro';
   var form = document.querySelector('[data-quote-form]');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -64,22 +66,43 @@
       if (!ok) { var first = form.querySelector('.invalid input, .invalid select'); if (first) first.focus(); return; }
 
       var d = new FormData(form);
-      var lines = [
-        'Nume: ' + d.get('nume'),
-        'Telefon: ' + d.get('telefon'),
-        'Email: ' + (d.get('email') || '-'),
-        'Sector / zonă: ' + d.get('sector'),
-        'Număr calorifere: ' + (d.get('calorifere') || '-'),
-        'Interesat și de centrală pe gaz: ' + (d.get('centrala') ? 'da' : 'nu'),
-        '',
-        'Mesaj:',
-        d.get('mesaj') || '-'
-      ];
-      var subject = 'Cerere ofertă debranșare - ' + d.get('nume');
-      window.location.href = 'mailto:contact@debransaricaldura.ro?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      var done = form.querySelector('.form-success');
-      if (done) done.classList.add('show');
+      if (d.get('_honey')) return; // robot
+
+      var payload = {
+        _subject: 'Cerere ofertă debranșare - ' + d.get('nume'),
+        _template: 'table',
+        _captcha: 'false',
+        'Nume': d.get('nume'),
+        'Telefon': d.get('telefon'),
+        'Email': d.get('email') || '-',
+        'Sector / zonă': d.get('sector'),
+        'Număr calorifere': d.get('calorifere') || '-',
+        'Interesat și de centrală pe gaz': d.get('centrala') ? 'da' : 'nu',
+        'Mesaj': d.get('mesaj') || '-'
+      };
+      if (d.get('email')) payload._replyto = d.get('email');
+
+      var btn = form.querySelector('button[type=submit]');
+      var okBox = form.querySelector('.form-success');
+      var errBox = form.querySelector('.form-error');
+      okBox.classList.remove('show'); errBox.classList.remove('show');
+      btn.disabled = true;
+      var label = btn.innerHTML;
+      btn.textContent = 'Se trimite...';
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.body.success) === 'false') throw new Error(res.body.message || 'Eroare');
+          form.reset();
+          okBox.classList.add('show'); okBox.focus();
+        })
+        .catch(function () { errBox.classList.add('show'); errBox.focus(); })
+        .then(function () { btn.disabled = false; btn.innerHTML = label; });
     });
     form.querySelectorAll('input, select').forEach(function (el) {
       el.addEventListener('input', function () { var f = el.closest('.field'); if (f) f.classList.remove('invalid'); });

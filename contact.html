@@ -141,12 +141,15 @@
         </div>
         <label class="consent"><input type="checkbox" name="centrala"> Sunt interesat și de montajul unei centrale pe gaz.</label>
         <div class="field">
-          <label class="consent"><input type="checkbox" name="gdpr" required> Sunt de acord ca datele mele să fie folosite pentru a fi contactat în legătură cu această cerere.</label>
+          <label class="consent"><input type="checkbox" name="gdpr" required> Sunt de acord ca datele mele să fie folosite pentru a fi contactat în legătură cu această cerere. Datele sunt transmise prin serviciul de email FormSubmit.</label>
           <span class="err">Avem nevoie de acordul tău ca să te putem contacta.</span>
         </div>
+        <!-- capcană anti-spam: oamenii nu văd câmpul, roboții îl completează -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="btn btn--primary btn--block" type="submit">Trimite cererea <svg><use href="#i-arrow"/></svg></button>
-        <p class="form-note">Cererea se deschide în aplicația ta de email, gata de trimis.</p>
-        <div class="form-success" role="status">Mulțumim! Dacă emailul nu s-a deschis, scrie-ne la contact@debransaricaldura.ro sau sună la 0737 378 404.</div>
+        <p class="form-note">Cererea ajunge direct la noi pe email, prin serviciul FormSubmit. Te contactăm cât mai repede.</p>
+        <div class="form-success" role="status" tabindex="-1">Mulțumim! Am primit cererea și te contactăm cât mai repede. Pentru ceva urgent, sună la 0737 378 404.</div>
+        <div class="form-error" role="alert" tabindex="-1">Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne la <a href="tel:+40737378404">0737 378 404</a>.</div>
       </form>
     </div>
 

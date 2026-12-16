@@ -28,4 +28,7 @@ Site static (HTML, CSS, JS) pentru serviciile de debranșare de la termoficare a
 - CUI, Nr. Reg. Com. și numărul autorizației (subsolul paginilor și `despre.html`)
 - Programul de lucru, dacă vrei să apară pe site
 - Fotografii reale din lucrări (opțional)
-- Formularul deschide clientul de email al vizitatorului. Pentru trimitere directă, se poate lega de un serviciu ca Formspree.
+## Formularul de contact
+
+Cererile se trimit pe contact@debransaricaldura.ro prin FormSubmit (formsubmit.co), fără cont. Adresa e setată în `js/main.js` (`FORM_ENDPOINT`).
+La prima cerere, FormSubmit trimite pe acea adresă un email de activare. Până nu se apasă linkul din el, cererile nu sunt livrate.

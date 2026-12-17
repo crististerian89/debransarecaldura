@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variante siglă — Interlinks Services</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=Manrope:wght@800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: "Nunito Sans", system-ui, sans-serif; background: #FFF8F0; color: #3A2A22; }
+  .wrap { width: min(1100px, 100% - 40px); margin: 0 auto; padding: 48px 0 80px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 8px; }
+  .lead { color: #7A6A60; font-size: 1.1rem; max-width: 60ch; margin: 0 0 40px; }
+  .grid { display: grid; gap: 24px; }
+  .opt { background: #fff; border: 1px solid #EBDDCD; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; }
+  .opt > div { padding: 30px; }
+  .light { display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .dark { background: #3A2A22; color: #FFF8F0; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .tag { font: 700 .78rem "Nunito Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #E2602F; }
+  .opt h2 { font-family: Fraunces, Georgia, serif; font-size: 1.4rem; margin: 2px 0 4px; }
+  .opt p { margin: 0; color: #7A6A60; }
+  .lockup { display: flex; align-items: center; gap: 14px; }
+  .lockup svg { width: 64px; height: 64px; flex: none; }
+  .word b { display: block; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 2.2rem; line-height: 1; letter-spacing: -0.02em; }
+  .word small { display: block; font-weight: 800; font-size: .72rem; letter-spacing: .42em; color: #E2602F; margin-top: 6px; }
+  .word.tech b { font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .word.tech small { font-family: "IBM Plex Mono", monospace; font-weight: 500; }
+  .sizes { display: flex; align-items: end; gap: 16px; }
+  .sizes svg:nth-child(1) { width: 16px; height: 16px; }
+  .sizes svg:nth-child(2) { width: 32px; height: 32px; }
+  .sizes svg:nth-child(3) { width: 48px; height: 48px; }
+  .sizes span { font-size: .8rem; color: #A8968A; }
+  .dark .sizes span { color: #C9B6A8; }
+  @media (max-width: 760px) { .opt { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Variante de siglă</h1>
+  <p class="lead">Cinci direcții pentru Interlinks Services, pe fundal deschis și închis, plus cum arată mici, ca iconiță în tab-ul browserului. Spune-mi numărul variantei preferate sau ce combinăm.</p>
+  <div class="grid" id="opts"></div>
+</div>
+<script>
+const V = [
+  ["v1-verigi", "Verigile, în culori calde", "Sigla actuală, reîncălzită: cele două verigi înseamnă legătura (inter-links), acum în maro cald și cărămiziu.", "word tech"],
+  ["v2-teava-flacara", "Țeavă și flacără", "O țeavă în U, cu flanșe, din care se ridică o flacără. Spune exact ce faceți: partea tehnică și căldura.", "word"],
+  ["v3-casa-calda", "Casă caldă", "O casă cu propria flacără. Cea mai caldă și mai ușor de înțeles: căldura ta, în casa ta.", "word"],
+  ["v4-flacara-cerc", "Flacără în cerc", "O insignă simplă și puternică. Se recunoaște ușor și la dimensiuni mici, de exemplu pe mașina firmei sau pe Facebook.", "word"],
+  ["v5-monograma", "Monogramă „i” cu flacără", "Litera „i” din interlinks, cu flacăra în loc de punct. Modernă, merge bine ca iconiță de aplicație.", "word"]
+];
+(async () => {
+  const box = document.getElementById("opts");
+  for (const [i, [file, title, desc, cls]] of V.entries()) {
+    let svg = await (await fetch("images/sigle/" + file + ".svg")).text();
+    svg = svg.replace(/#3A2A22/g, "currentColor").replace(/id="t"/g, `id="t${i}"`).replace(/url\(#t\)/g, `url(#t${i})`);
+    const lock = (c) => `<div class="lockup" style="color:${c}">${svg}<span class="${cls}"><b>interlinks</b><small>SERVICES</small></span></div>`;
+    const sizes = (c, t) => `<div class="sizes" style="color:${c}">${svg}${svg}${svg}<span>${t}</span></div>`;
+    box.insertAdjacentHTML("beforeend", `<article class="opt"><div class="light"><div><span class="tag">Varianta ${i + 1}</span><h2>${title}</h2><p>${desc}</p></div>${lock("#3A2A22")}${sizes("#3A2A22", "16 · 32 · 48 px")}</div><div class="dark">${lock("#FFF8F0")}${sizes("#FFF8F0", "pe fundal închis")}</div></article>`);
+  }
+})();
+</script>
+</body>
+</html>

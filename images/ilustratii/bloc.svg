@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Bloc de locuințe în care un singur apartament are propria sursă de căldură">
+  <!-- fundal -->
+  <circle cx="320" cy="70" r="34" fill="#F6B44B" opacity=".55"/>
+  <path d="M40 92c0-12 10-20 22-18 4-10 20-12 26-2 12-2 18 10 12 20H40z" fill="#fff" opacity=".9"/>
+  <ellipse cx="200" cy="296" rx="180" ry="16" fill="#EAD9C6"/>
+  <!-- copac -->
+  <rect x="318" y="232" width="8" height="58" rx="4" fill="#8A6A55"/>
+  <circle cx="322" cy="222" r="30" fill="#7FA88E"/>
+  <circle cx="306" cy="238" r="18" fill="#6E9A7E"/>
+  <!-- bloc -->
+  <rect x="90" y="40" width="190" height="252" rx="12" fill="#E9D3BD"/>
+  <rect x="90" y="40" width="190" height="16" rx="8" fill="#D8BDA3"/>
+  <g fill="#CFE3EA">
+    <rect x="108" y="66" width="30" height="30" rx="5"/><rect x="152" y="66" width="30" height="30" rx="5"/><rect x="196" y="66" width="30" height="30" rx="5"/><rect x="240" y="66" width="30" height="30" rx="5"/>
+    <rect x="108" y="108" width="30" height="30" rx="5"/><rect x="152" y="108" width="30" height="30" rx="5"/><rect x="196" y="108" width="30" height="30" rx="5"/><rect x="240" y="108" width="30" height="30" rx="5"/>
+    <rect x="108" y="150" width="30" height="30" rx="5"/><rect x="152" y="150" width="30" height="30" rx="5"/><rect x="240" y="150" width="30" height="30" rx="5"/>
+    <rect x="108" y="192" width="30" height="30" rx="5"/><rect x="152" y="192" width="30" height="30" rx="5"/><rect x="196" y="192" width="30" height="30" rx="5"/><rect x="240" y="192" width="30" height="30" rx="5"/>
+  </g>
+  <!-- apartamentul cald -->
+  <circle cx="211" cy="165" r="34" fill="#F6B44B" opacity=".35"/>
+  <rect x="196" y="150" width="30" height="30" rx="5" fill="#F6B44B"/>
+  <path d="M211 154c.8 3.2 4.8 5.3 4.8 10.4a4.8 4.8 0 0 1-9.6 0c0-2.4 1.4-4 2.4-5.1.1 1.8 1 2.7 1.9 3-.6-2.7.1-5.5.5-8.3z" fill="#E2602F"/>
+  <!-- ușa -->
+  <rect x="170" y="240" width="32" height="52" rx="6" fill="#B84A1E"/>
+  <circle cx="195" cy="268" r="2.5" fill="#F6B44B"/>
+  <rect x="160" y="234" width="52" height="8" rx="4" fill="#D8BDA3"/>
+  <!-- inimă deasupra -->
+  <path d="M232 128c-4-6-14-3-12 4 1 4 12 11 12 11s11-7 12-11c2-7-8-10-12-4z" fill="#E2602F" transform="translate(30 -4) scale(.9)"/>
+</svg>

@@ -25,7 +25,7 @@ Site static (HTML, CSS, JS) pentru serviciile de debranșare de la termoficare a
 
 ## De completat
 
-- CUI, Nr. Reg. Com. și numărul autorizației (subsolul paginilor și `despre.html`)
+- CUI, Nr. Reg. Com. și numărul autorizației (subsolul paginilor și `firma-debransare-radet.html`)
 - Programul de lucru, dacă vrei să apară pe site
 - Fotografii reale din lucrări (opțional)
 ## Formularul de contact

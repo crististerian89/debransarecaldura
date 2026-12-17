@@ -489,18 +489,21 @@ ul, ol { padding-left: 1.2em; }
 
 /* Bloc uman: ilustrație + promisiune */
 .human { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
-.human-photo { position: relative; }
-.human-photo img { width: 100%; border-radius: 24px; aspect-ratio: 4 / 3.4; object-fit: cover; background: var(--heat-soft); }
+.human-photo {
+  position: relative; width: 100%; max-width: 440px; justify-self: center;
+  background: var(--heat-soft); border-radius: 24px; padding: 28px 28px 20px;
+}
+.human-photo img { width: 100%; max-height: 340px; object-fit: contain; margin: 0 auto; }
 .sticker {
-  position: absolute; right: -14px; bottom: -20px; width: 118px; height: 118px; border-radius: 50%;
+  position: absolute; left: 14px; bottom: -18px; width: 104px; height: 104px; border-radius: 50%;
   background: var(--amber); display: grid; place-items: center; text-align: center; padding: 14px;
   font-weight: 800; color: var(--navy); font-size: .92rem; line-height: 1.2; transform: rotate(-10deg); box-shadow: var(--shadow);
 }
 .quote { font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.35; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin: 0 0 18px; }
 .quote::before { content: "„"; color: var(--heat); }
 .quote::after { content: "”"; color: var(--heat); }
-.signature { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
-.signature svg { width: 52px; height: 52px; }
+.signature { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.signature svg { width: 40px; height: 40px; flex: none; }
 .signature b { display: block; }
 .signature span { color: var(--muted); font-size: .92rem; }
 @media (max-width: 900px) { .human { grid-template-columns: 1fr; gap: 44px; } }

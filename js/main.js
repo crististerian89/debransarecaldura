@@ -5,15 +5,21 @@
   // Meniu mobil
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');
+  var header = document.querySelector('.header');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
+    var setOpen = function (open) {
+      if (open && header) {
+        document.documentElement.style.setProperty('--menu-top', Math.max(0, header.getBoundingClientRect().bottom) + 'px');
+      }
+      nav.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }
-    });
+    };
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 980) setOpen(false); });
   }
 
   // Apariție la scroll

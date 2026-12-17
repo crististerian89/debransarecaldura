@@ -123,18 +123,60 @@ ul, ol { padding-left: 1.2em; }
 .nav-toggle { display: none; background: none; border: 0; padding: 10px; cursor: pointer; color: var(--navy); }
 .nav-toggle svg { width: 28px; height: 28px; }
 
+.nav-foot { display: contents; }
+.nav-label, .nav-mail, .nav-toggle .ico-close { display: none; }
+
 @media (max-width: 980px) {
-  .nav-toggle { display: block; }
+  .header { backdrop-filter: none; background: #fff; }
+  .nav-toggle {
+    display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--line); transition: background .2s, color .2s;
+  }
+  .nav-toggle svg { width: 24px; height: 24px; }
+  .nav-toggle[aria-expanded="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .nav-toggle[aria-expanded="true"] .ico-open { display: none; }
+  .nav-toggle[aria-expanded="true"] .ico-close { display: block; }
+
   .nav {
-    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
-    background: #fff; padding: 16px 20px 24px; border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(-8px);
-    transition: opacity .2s, transform .2s, visibility .2s;
-    max-height: calc(100vh - 76px); overflow: auto;
+    position: fixed; left: 0; right: 0; top: var(--menu-top, 76px); bottom: 0; z-index: 70;
+    flex-direction: column; align-items: stretch; gap: 0; overflow-y: auto;
+    padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+    counter-reset: navi;
+    background:
+      radial-gradient(500px 300px at 100% 100%, rgba(236, 91, 44, .28), transparent 65%),
+      linear-gradient(var(--line-dark) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--line-dark) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--navy);
+    opacity: 0; visibility: hidden; transform: translateY(-10px);
+    transition: opacity .25s, transform .25s, visibility .25s;
   }
   .nav.is-open { opacity: 1; visibility: visible; transform: none; }
-  .nav a { padding: 14px 12px; font-size: 1.05rem; }
-  .nav .btn { margin: 10px 0 0; }
+  .nav > a {
+    counter-increment: navi; display: flex; align-items: center; gap: 16px;
+    padding: 17px 4px; border-radius: 0; border-bottom: 1px solid var(--line-dark);
+    color: #fff; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .nav > a::before {
+    content: counter(navi, decimal-leading-zero); font-family: var(--mono); font-size: .75rem; font-weight: 500;
+    color: #86A3A6; letter-spacing: .08em; width: 22px;
+  }
+  .nav > a::after {
+    content: ""; margin-left: auto; width: 20px; height: 20px; opacity: .45; transition: transform .2s, opacity .2s;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .nav > a:hover, .nav > a:active { background: transparent; color: var(--heat); }
+  .nav > a:hover::after { opacity: 1; transform: translateX(4px); }
+  .nav > a[aria-current="page"] { color: var(--heat); }
+  .nav > a[aria-current="page"]::before { color: var(--heat); }
+  .nav > a[aria-current="page"]::after { opacity: 1; filter: none; }
+
+  .nav-foot { display: grid; gap: 12px; margin-top: auto; padding-top: 28px; text-align: center; }
+  .nav-label { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #86A3A6; }
+  .nav .nav-foot .btn { margin: 0; width: 100%; padding: 16px 18px; font-size: 1.1rem; }
+  .nav-mail { display: block; color: #CFDEDD; text-decoration: none; font-weight: 600; padding: 6px; }
+  .nav-mail:hover { color: #fff; }
+  html.menu-open { overflow: hidden; }
+  html.menu-open .call-fab { display: none; }
   .topbar .hide-sm { display: none; }
 }
 
@@ -551,3 +593,84 @@ ul, ol { padding-left: 1.2em; }
 /* Coloanele nu se lățesc după conținut (ex. tabelul cu datele firmei pe telefon) */
 .split > * { min-width: 0; }
 .cost-table--info td:last-child { white-space: normal; overflow-wrap: break-word; padding-left: 16px; }
+
+/* ==========================================================================
+   Telefon: un singur tipar pentru toate secțiunile
+   - antetul fiecărei secțiuni (eticheta, titlul, introducerea) e centrat
+   - blocurile de conținut (carduri, panouri, liste) ocupă toată lățimea, cu aceeași margine
+   - butoanele au lățime completă, iar spațiile dintre secțiuni sunt egale
+   ========================================================================== */
+@media (max-width: 760px) {
+  .section { padding: 64px 0; }
+  .section-head { margin-bottom: 32px; }
+  .split { gap: 32px; }
+  .grid { gap: 16px; }
+
+  /* Antete centrate */
+  main h1, main h2:not(.panel h2):not(.card h2),
+  main .lead:not(.panel .lead), .crumbs { text-align: center; }
+  main .lead { margin-inline: auto; }
+  main .eyebrow:not(.panel .eyebrow):not(.card .eyebrow) { display: flex; justify-content: center; }
+  main .eyebrow:not(.panel .eyebrow):not(.card .eyebrow)::after { content: ""; width: 22px; height: 2px; background: currentColor; }
+  .heat-divider { margin-inline: auto; }
+
+  /* Butoane pe toată lățimea */
+  main .btn { width: 100%; }
+  .hero-cta { flex-direction: column; gap: 12px; margin: 28px 0; }
+
+  /* Hero */
+  .hero .wrap { gap: 40px; padding: 56px 0 64px; }
+  .hero-facts { flex-direction: column; align-items: center; gap: 12px; }
+  .page-hero { padding: 48px 0 56px; }
+
+  /* Bandă de încredere: 2 x 2, centrat */
+  .trust .wrap { grid-template-columns: 1fr 1fr; gap: 0; }
+  .trust-item { flex-direction: column; text-align: center; gap: 8px; padding: 22px 8px; border-left: 0; }
+  .trust-item:first-child { padding-left: 8px; }
+  .trust-item:nth-child(odd) { border-right: 1px solid var(--line); }
+  .trust-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .trust-item svg { width: 30px; height: 30px; }
+
+  /* Carduri: aceeași umplutură peste tot */
+  .card, .panel { padding: 24px; }
+  .card .icon { margin-bottom: 16px; }
+
+  /* Pași ilustrați: centrați, unul sub altul */
+  .steps--art { gap: 0; }
+  .steps--art .step { text-align: center; padding: 0 0 36px; }
+  .steps--art .step:last-child { padding-bottom: 0; }
+  .steps--art .step-art-wrap { margin: 0 auto 12px; }
+  .steps--art .step p { max-width: 34ch; margin-inline: auto; }
+
+  /* Bloc „Promisiunea noastră” */
+  .human { gap: 40px; text-align: center; }
+  .human-photo { max-width: 340px; }
+  .human .muted { margin-inline: auto; }
+  .signature { justify-content: center; text-align: left; }
+  .sticker { width: 92px; height: 92px; font-size: .82rem; left: -6px; }
+
+  /* Bandă de contact */
+  .cta-band { text-align: center; gap: 24px; padding: 36px 22px; border-radius: 20px; }
+  .cta-actions { align-items: stretch; }
+  .cta-phone { font-size: 1.5rem; }
+
+  /* Subsol */
+  .footer { padding-top: 56px; text-align: center; }
+  .footer .brand { justify-content: center; }
+  .footer-about { margin-inline: auto; }
+  .footer-grid { gap: 36px; }
+  .footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 8px; margin-top: 40px; }
+}
+
+/* Verificarea dosarului: pe ecran îngust, lista de bifat vine imediat după titlu */
+@media (max-width: 900px) {
+  .checker-split { display: flex; flex-direction: column; gap: 0; }
+  .checker-split > .checker-intro { display: contents; }
+  .checker-split .checker { order: 1; margin-top: 8px; }
+  .checker-split .meter, .checker-split .checker-result, .checker-split .checker-cta { order: 2; }
+}
+@media (max-width: 760px) {
+  .checker-result { text-align: center; }
+  .price-card .price b { font-size: 1.6rem; }
+  .badge { left: 24px; }
+}

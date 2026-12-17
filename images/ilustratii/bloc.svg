@@ -1,29 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Bloc de locuințe în care un singur apartament are propria sursă de căldură">
-  <!-- fundal -->
-  <circle cx="320" cy="70" r="34" fill="#FFB648" opacity=".55"/>
-  <path d="M40 92c0-12 10-20 22-18 4-10 20-12 26-2 12-2 18 10 12 20H40z" fill="#fff" opacity=".9"/>
-  <ellipse cx="200" cy="296" rx="180" ry="16" fill="#E4EAE8"/>
-  <!-- copac -->
-  <rect x="318" y="232" width="8" height="58" rx="4" fill="#8A6A55"/>
-  <circle cx="322" cy="222" r="30" fill="#2A9D8F"/>
-  <circle cx="306" cy="238" r="18" fill="#23877B"/>
-  <!-- bloc -->
-  <rect x="90" y="40" width="190" height="252" rx="12" fill="#DCE6E4"/>
-  <rect x="90" y="40" width="190" height="16" rx="8" fill="#C9D6D4"/>
-  <g fill="#CFE3EA">
-    <rect x="108" y="66" width="30" height="30" rx="5"/><rect x="152" y="66" width="30" height="30" rx="5"/><rect x="196" y="66" width="30" height="30" rx="5"/><rect x="240" y="66" width="30" height="30" rx="5"/>
-    <rect x="108" y="108" width="30" height="30" rx="5"/><rect x="152" y="108" width="30" height="30" rx="5"/><rect x="196" y="108" width="30" height="30" rx="5"/><rect x="240" y="108" width="30" height="30" rx="5"/>
-    <rect x="108" y="150" width="30" height="30" rx="5"/><rect x="152" y="150" width="30" height="30" rx="5"/><rect x="240" y="150" width="30" height="30" rx="5"/>
-    <rect x="108" y="192" width="30" height="30" rx="5"/><rect x="152" y="192" width="30" height="30" rx="5"/><rect x="196" y="192" width="30" height="30" rx="5"/><rect x="240" y="192" width="30" height="30" rx="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Secțiune printr-un bloc: un apartament este debranșat de la coloana de termoficare și are centrală proprie">
+  <rect x="12" y="14" width="376" height="292" rx="14" fill="#15505C"/>
+  <g stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1">
+    <path d="M36 14v292"/>
+    <path d="M60 14v292"/>
+    <path d="M84 14v292"/>
+    <path d="M108 14v292"/>
+    <path d="M132 14v292"/>
+    <path d="M156 14v292"/>
+    <path d="M180 14v292"/>
+    <path d="M204 14v292"/>
+    <path d="M228 14v292"/>
+    <path d="M252 14v292"/>
+    <path d="M276 14v292"/>
+    <path d="M300 14v292"/>
+    <path d="M324 14v292"/>
+    <path d="M348 14v292"/>
+    <path d="M372 14v292"/>
+    <path d="M12 38h376"/>
+    <path d="M12 62h376"/>
+    <path d="M12 86h376"/>
+    <path d="M12 110h376"/>
+    <path d="M12 134h376"/>
+    <path d="M12 158h376"/>
+    <path d="M12 182h376"/>
+    <path d="M12 206h376"/>
+    <path d="M12 230h376"/>
+    <path d="M12 254h376"/>
+    <path d="M12 278h376"/>
+    <path d="M12 302h376"/>
   </g>
-  <!-- apartamentul cald -->
-  <circle cx="211" cy="165" r="34" fill="#FFB648" opacity=".35"/>
-  <rect x="196" y="150" width="30" height="30" rx="5" fill="#FFB648"/>
-  <path d="M211 154c.8 3.2 4.8 5.3 4.8 10.4a4.8 4.8 0 0 1-9.6 0c0-2.4 1.4-4 2.4-5.1.1 1.8 1 2.7 1.9 3-.6-2.7.1-5.5.5-8.3z" fill="#EC5B2C"/>
-  <!-- ușa -->
-  <rect x="170" y="240" width="32" height="52" rx="6" fill="#C2441B"/>
-  <circle cx="195" cy="268" r="2.5" fill="#FFB648"/>
-  <rect x="160" y="234" width="52" height="8" rx="4" fill="#C9D6D4"/>
-  <!-- inimă deasupra -->
-  <path d="M232 128c-4-6-14-3-12 4 1 4 12 11 12 11s11-7 12-11c2-7-8-10-12-4z" fill="#EC5B2C" transform="translate(30 -4) scale(.9)"/>
+  <path d="M28 270h344" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M28 276l8-6M44 276l8-6M60 276l8-6M300 276l8-6M316 276l8-6M332 276l8-6M348 276l8-6" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.5"/>
+  <path d="M28 286h158v-14" stroke="#EC5B2C" stroke-width="3.5" fill="none"/>
+  <path d="M28 294h166v-22" stroke="#2A9D8F" stroke-width="3.5" stroke-dasharray="6 4" fill="none"/>
+  <text x="30" y="282" font-family="IBM Plex Mono, Consolas, monospace" font-size="8" fill="#FFFFFF" fill-opacity=".7">REȚEA TERMOFICARE</text>
+  <rect x="80" y="56" width="220" height="214" fill="#0E3640" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M74 56h232" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M80 98.8h220" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M80 141.6h220" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M80 184.4h220" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M80 227.2h220" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.5"/>
+  <rect x="190" y="141.6" width="110" height="42.8" fill="#FFB648" fill-opacity=".22"/>
+  <rect x="190" y="141.6" width="110" height="42.8" fill="none" stroke="#FFB648" stroke-width="2.5"/>
+  <path d="M186 272V66" stroke="#EC5B2C" stroke-width="3.5"/>
+  <path d="M194 272V66" stroke="#2A9D8F" stroke-width="3.5" stroke-dasharray="6 4"/>
+  <rect x="118" y="71.0" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M125 71.0v13M132 71.0v13M139 71.0v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M146 77.0h40" stroke="#EC5B2C" stroke-width="2.5"/>
+  <rect x="236" y="71.0" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M243 71.0v13M250 71.0v13M257 71.0v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M194 77.0h42" stroke="#2A9D8F" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <rect x="118" y="113.8" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M125 113.8v13M132 113.8v13M139 113.8v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M146 119.8h40" stroke="#EC5B2C" stroke-width="2.5"/>
+  <rect x="236" y="113.8" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M243 113.8v13M250 113.8v13M257 113.8v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M194 119.8h42" stroke="#2A9D8F" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <rect x="118" y="156.6" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M125 156.6v13M132 156.6v13M139 156.6v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M146 162.6h40" stroke="#EC5B2C" stroke-width="2.5"/>
+  <rect x="236" y="156.6" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M243 156.6v13M250 156.6v13M257 156.6v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M194 162.6h10" stroke="#2A9D8F" stroke-width="2.5"/>
+  <rect x="204" y="156.6" width="4" height="12" fill="#EC5B2C"/>
+  <path d="M212 158.6l8 8M220 158.6l-8 8" stroke="#EC5B2C" stroke-width="2" stroke-linecap="round"/>
+  <path d="M264 162.6h14" stroke="#FFB648" stroke-width="2.5"/>
+  <rect x="276" y="154.6" width="18" height="22" rx="3" fill="#F4F1EC"/>
+  <circle cx="285" cy="163.6" r="6" fill="#EC5B2C"/>
+  <path d="M285 158.6c.5 1.6 2.4 2.6 2.4 5a2.4 2.4 0 0 1-4.8 0c0-1.2.7-2 1.2-2.6.1.9.5 1.4 1 1.5-.3-1.4 0-2.7.2-3.9z" fill="#FFFFFF"/>
+  <rect x="118" y="199.4" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M125 199.4v13M132 199.4v13M139 199.4v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M146 205.4h40" stroke="#EC5B2C" stroke-width="2.5"/>
+  <rect x="236" y="199.4" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M243 199.4v13M250 199.4v13M257 199.4v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M194 205.4h42" stroke="#2A9D8F" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <rect x="118" y="242.2" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M125 242.2v13M132 242.2v13M139 242.2v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M146 248.2h40" stroke="#EC5B2C" stroke-width="2.5"/>
+  <rect x="236" y="242.2" width="28" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M243 242.2v13M250 242.2v13M257 242.2v13" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M194 248.2h42" stroke="#2A9D8F" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <path d="M300 162.6h18" stroke="#FFB648" stroke-width="1.5"/>
+  <circle cx="300" cy="162.6" r="3" fill="#FFB648"/>
+  <g font-family="IBM Plex Mono, Consolas, monospace" font-size="8" fill="#FFFFFF">
+    <text x="322" y="156.6" fill="#FFB648">DEBRANȘAT</text>
+    <text x="322" y="167.6" fill-opacity=".75">centrală</text>
+    <text x="322" y="177.6" fill-opacity=".75">proprie</text>
+  </g>
+  <g font-family="IBM Plex Mono, Consolas, monospace" font-size="8" fill="#FFFFFF" fill-opacity=".7">
+    <text x="200" y="48" text-anchor="middle">COLOANĂ BLOC</text>
+  </g>
+  <path d="M190 52v10" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1"/>
+  <g font-family="IBM Plex Mono, Consolas, monospace" font-size="8"><rect x="300" y="282" width="76" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity=".35"/><text x="338" y="293" text-anchor="middle" fill="#FFFFFF" fill-opacity=".6">SECȚIUNE A-A</text></g>
 </svg>

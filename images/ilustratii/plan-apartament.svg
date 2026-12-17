@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Plan de apartament cu calorifere și centrală proprie">
+  <!-- fundal: hârtie de plan -->
+  <rect x="6" y="6" width="388" height="288" rx="18" fill="#FFFFFF"/>
+  <g stroke="#0E3640" stroke-opacity=".06">
+    <path d="M30 6v288M54 6v288M78 6v288M102 6v288M126 6v288M150 6v288M174 6v288M198 6v288M222 6v288M246 6v288M270 6v288M294 6v288M318 6v288M342 6v288M366 6v288"/>
+    <path d="M6 30h388M6 54h388M6 78h388M6 102h388M6 126h388M6 150h388M6 174h388M6 198h388M6 222h388M6 246h388M6 270h388"/>
+  </g>
+  <!-- pereți -->
+  <g fill="none" stroke="#0E3640" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 40h320v220H40z"/>
+    <path d="M200 40v80M200 160v100M40 150h110M250 150h110"/>
+  </g>
+  <!-- uși (arc) -->
+  <g fill="none" stroke="#0E3640" stroke-width="2" stroke-opacity=".5">
+    <path d="M200 120a40 40 0 0 1 40 40"/><path d="M150 150a40 40 0 0 1 -40 -40" />
+  </g>
+  <!-- etichete camere -->
+  <g font-family="IBM Plex Mono, Consolas, monospace" font-size="10" letter-spacing="1" fill="#5B7177">
+    <text x="58" y="66">CAMERA 1</text><text x="218" y="66">CAMERA 2</text><text x="58" y="176">BUCĂTĂRIE</text><text x="268" y="176">BAIE</text>
+  </g>
+  <!-- trasee noi: tur / retur -->
+  <path d="M96 236V214h176V96h44" fill="none" stroke="#EC5B2C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M108 236v-14h156V108h52" fill="none" stroke="#2A9D8F" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M96 214H64V96h40M108 222H72v-114h32" fill="none" stroke="#EC5B2C" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <!-- calorifere -->
+  <g fill="#FFFFFF" stroke="#EC5B2C" stroke-width="2.5">
+    <rect x="104" y="86" width="44" height="18" rx="3"/><rect x="316" y="86" width="30" height="18" rx="3"/>
+  </g>
+  <g stroke="#EC5B2C" stroke-width="2"><path d="M113 89v12M122 89v12M131 89v12M140 89v12M324 89v12M331 89v12M338 89v12"/></g>
+  <!-- centrala proprie -->
+  <rect x="80" y="230" width="44" height="26" rx="5" fill="#0E3640"/>
+  <circle cx="102" cy="243" r="8" fill="#EC5B2C"/>
+  <path d="M102 237c.6 2 3 3.2 3 6a3 3 0 0 1-6 0c0-1.5.8-2.4 1.5-3 .1 1 .6 1.6 1.1 1.8-.3-1.6 0-3.2.4-4.8z" fill="#FFB648"/>
+  <!-- cotă -->
+  <g stroke="#5B7177" stroke-width="1.5"><path d="M40 282h320M40 276v12M360 276v12"/></g>
+  <rect x="172" y="274" width="56" height="16" fill="#FFFFFF"/>
+  <text x="200" y="286" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="10" fill="#5B7177">PLAN · 1:50</text>
+  <!-- legendă -->
+  <g transform="translate(284 188)" font-family="IBM Plex Mono, Consolas, monospace" font-size="9" fill="#0E3640">
+    <rect width="70" height="48" rx="8" fill="#F4F1EC"/>
+    <path d="M10 14h20" stroke="#EC5B2C" stroke-width="3"/><text x="36" y="17">TUR</text>
+    <path d="M10 30h20" stroke="#2A9D8F" stroke-width="3" stroke-dasharray="5 4"/><text x="36" y="33">RETUR</text>
+  </g>
+</svg>

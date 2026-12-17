@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" role="img" aria-label="Inginer zâmbitor cu cască și dosar">
-  <path d="M40 150C30 80 90 30 160 40s120 60 104 140-80 120-150 110S50 220 40 150z" fill="#FBD9C4"/>
-  <circle cx="246" cy="74" r="10" fill="#F6B44B"/>
-  <circle cx="52" cy="242" r="6" fill="#7FA88E"/>
+  <path d="M40 150C30 80 90 30 160 40s120 60 104 140-80 120-150 110S50 220 40 150z" fill="#FDE3D7"/>
+  <circle cx="246" cy="74" r="10" fill="#FFB648"/>
+  <circle cx="52" cy="242" r="6" fill="#2A9D8F"/>
   <!-- corp -->
-  <path d="M78 318c0-74 30-104 72-104s72 30 72 104z" fill="#35505E"/>
+  <path d="M78 318c0-74 30-104 72-104s72 30 72 104z" fill="#0E3640"/>
   <path d="M132 214h36l-18 30z" fill="#fff"/>
-  <path d="M112 226l38 92M188 226l-38 92" stroke="#F6B44B" stroke-width="8" opacity=".9"/>
+  <path d="M112 226l38 92M188 226l-38 92" stroke="#FFB648" stroke-width="8" opacity=".9"/>
   <!-- gât + cap -->
   <rect x="138" y="182" width="24" height="34" rx="10" fill="#E3A983"/>
   <circle cx="150" cy="150" r="42" fill="#EDB892"/>
   <path d="M110 150c0-30 18-46 40-46s40 16 40 46c-6-14-18-20-40-20s-34 6-40 20z" fill="#4A3328"/>
   <!-- cască -->
-  <path d="M104 136a46 46 0 0 1 92 0z" fill="#F6B44B"/>
-  <rect x="96" y="130" width="108" height="11" rx="5.5" fill="#E8A43A"/>
-  <rect x="145" y="94" width="10" height="38" rx="5" fill="#E8A43A"/>
+  <path d="M104 136a46 46 0 0 1 92 0z" fill="#FFB648"/>
+  <rect x="96" y="130" width="108" height="11" rx="5.5" fill="#EE9E2E"/>
+  <rect x="145" y="94" width="10" height="38" rx="5" fill="#EE9E2E"/>
   <!-- față -->
-  <circle cx="135" cy="158" r="4" fill="#3A2A22"/>
-  <circle cx="165" cy="158" r="4" fill="#3A2A22"/>
-  <path d="M136 175c8 8 20 8 28 0" stroke="#3A2A22" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="135" cy="158" r="4" fill="#0E3640"/>
+  <circle cx="165" cy="158" r="4" fill="#0E3640"/>
+  <path d="M136 175c8 8 20 8 28 0" stroke="#0E3640" stroke-width="4" fill="none" stroke-linecap="round"/>
   <circle cx="124" cy="170" r="6" fill="#E8907A" opacity=".5"/>
   <circle cx="176" cy="170" r="6" fill="#E8907A" opacity=".5"/>
   <!-- dosar -->
   <g transform="rotate(-8 214 268)">
-    <rect x="180" y="222" width="70" height="88" rx="8" fill="#fff" stroke="#3A2A22" stroke-width="3"/>
-    <rect x="200" y="214" width="30" height="14" rx="4" fill="#B84A1E"/>
-    <path d="M192 246h46M192 262h46M192 278h30" stroke="#D8BDA3" stroke-width="5" stroke-linecap="round"/>
-    <path d="M222 290l8 8 16-18" stroke="#E2602F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="180" y="222" width="70" height="88" rx="8" fill="#fff" stroke="#0E3640" stroke-width="3"/>
+    <rect x="200" y="214" width="30" height="14" rx="4" fill="#C2441B"/>
+    <path d="M192 246h46M192 262h46M192 278h30" stroke="#C9D6D4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M222 290l8 8 16-18" stroke="#EC5B2C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <circle cx="188" cy="292" r="12" fill="#EDB892"/>
 </svg>

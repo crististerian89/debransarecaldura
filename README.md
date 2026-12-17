@@ -8,20 +8,8 @@ Site static (HTML, CSS, JS) pentru serviciile de debranșare de la termoficare a
 - `_src/pages/*.html`: conținutul fiecărei pagini (aici se editează textele)
 - `css/style.css`: designul (culori, fonturi, așezare)
 - `js/main.js`: meniul pe mobil, verificarea dosarului, formularul
-- `images/`: sigla (`logo.svg`, `logo-mark.svg`) și pozele
+- `images/`: sigla (`logo.svg`, `logo-alb.svg` pentru fundal închis, `logo-mark.svg`) și ilustrațiile (`images/ilustratii/`)
 - `*.html` din folderul principal: paginile finale, generate de `build.ps1`
-
-## Variante de design (temporar)
-
-- Varianta tehnică: `_src/` -> paginile din folderul principal
-- Varianta caldă: `_src-cald/` -> `cald/` (stil în `css/cald.css`, peste `style.css`)
-- Variantele de siglă: `sigle.html` și `images/sigle/`
-- Ilustrațiile: `images/ilustratii/`
-- Fotografiile din varianta caldă sunt de pe Unsplash (licență gratuită, fără atribuire obligatorie), încărcate direct de pe images.unsplash.com:
-  photo-1762500824959-ad78b31b4161, photo-1575199529471-12f5d98b24d3, photo-1581092160562-40aa08e78837,
-  photo-1630313626009-26da82467f8c, photo-1556566353-cdcb88a69f3c
-
-După alegerea variantei, cealaltă se șterge, iar comutatorul „Tehnică / Caldă” din bara de sus se scoate.
 
 ## Cum modifici
 

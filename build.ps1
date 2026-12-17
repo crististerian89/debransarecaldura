@@ -1,6 +1,5 @@
 # Construiește paginile site-ului.
 #   _src/       -> folderul principal (varianta tehnică)
-#   _src-cald/  -> folderul cald/     (varianta caldă)
 # Rulare:  powershell -ExecutionPolicy Bypass -File .\build.ps1
 #
 # Fiecare fișier din pages/ începe cu un bloc:
@@ -16,8 +15,7 @@ $root = $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $navKeys = 'servicii', 'proces', 'preturi', 'despre', 'intrebari', 'contact'
 $variants = @(
-    @{ src = '_src';      out = '.' },
-    @{ src = '_src-cald'; out = 'cald' }
+    @{ src = '_src';      out = '.' }
 )
 
 foreach ($v in $variants) {

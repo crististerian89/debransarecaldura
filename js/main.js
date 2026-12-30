@@ -106,12 +106,25 @@
           if (!res.ok || String(res.body.success) === 'false') throw new Error(res.body.message || 'Eroare');
           form.reset();
           okBox.classList.add('show'); okBox.focus();
+          if (window.interlinksTrack) window.interlinksTrack('generate_lead');
         })
         .catch(function () { errBox.classList.add('show'); errBox.focus(); })
         .then(function () { btn.disabled = false; btn.innerHTML = label; });
     });
     form.querySelectorAll('input, select').forEach(function (el) {
       el.addEventListener('input', function () { var f = el.closest('.field'); if (f) f.classList.remove('invalid'); });
+    });
+  }
+
+  // Harta Google se încarcă doar la cerere
+  var mapAsk = document.querySelector('[data-map]');
+  if (mapAsk) {
+    mapAsk.querySelector('button').addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.className = 'map mt-3';
+      f.title = 'Hartă: Str. Luica nr. 152, București';
+      f.src = mapAsk.getAttribute('data-map');
+      mapAsk.replaceWith(f);
     });
   }
 })();

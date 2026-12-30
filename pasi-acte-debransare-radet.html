@@ -270,13 +270,28 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Interlinks Services SRL · CUI 44766850 · J34/680/2021</span>
-      <span><a href="politica-de-confidentialitate.html">Politica de confidențialitate</a> · debransariradet.ro</span>
+      <span><a href="politica-de-confidentialitate.html">Confidențialitate</a> · <a href="politica-cookies.html">Cookies</a> · <button type="button" class="link-btn" data-cookies-open>Setări cookies</button></span>
     </div>
   </div>
 </footer>
 
 <a class="call-fab" href="tel:+40737378404" aria-label="Sună acum: 0737 378 404"><svg><use href="#i-phone"/></svg></a>
 
+<section class="cookies" data-cookies aria-label="Acord pentru cookies" hidden>
+  <p><b>Folosim cookies doar cu acordul tău.</b> Ne ajută să vedem cum e folosit site-ul și ce reclame aduc cereri. <a href="politica-cookies.html">Politica de cookies</a></p>
+  <div class="cookies-options" hidden>
+    <label><input type="checkbox" checked disabled><span><b>Necesare</b> Rețin alegerea ta. Sunt mereu active.</span></label>
+    <label><input type="checkbox" name="stats"><span><b>Statistici</b> Google Analytics.</span></label>
+    <label><input type="checkbox" name="ads"><span><b>Publicitate</b> Măsurarea reclamelor Google Ads.</span></label>
+  </div>
+  <div class="cookies-actions">
+    <button type="button" class="btn btn--primary" data-cookies-accept>Accept</button>
+    <button type="button" class="btn btn--primary" data-cookies-refuse>Refuz</button>
+    <button type="button" class="btn btn--outline" data-cookies-save hidden>Salvează alegerea</button>
+    <button type="button" class="btn btn--outline" data-cookies-more>Personalizează</button>
+  </div>
+</section>
+<script src="js/consent.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -13,6 +13,8 @@
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
+$siteUrl = 'https://debransariradet.ro/'
+$urls = @()
 $navKeys = 'servicii', 'proces', 'preturi', 'despre', 'intrebari', 'contact'
 $variants = @(
     @{ src = '_src';      out = '.' }
@@ -36,7 +38,11 @@ foreach ($v in $variants) {
         }
         $body = $src.Substring($m.Length)
 
+        $url = $siteUrl
+        if ($_.Name -ne 'index.html') { $url += $_.Name }
+        $urls += $url
         $html = $layout.Replace('{{title}}', $meta['title']).Replace('{{description}}', $meta['description'])
+        $html = $html.Replace('{{url}}', $url)
         foreach ($k in $navKeys) {
             $val = if ($meta['nav'] -eq $k) { ' aria-current="page"' } else { '' }
             $html = $html.Replace("{{nav:$k}}", $val)
@@ -47,3 +53,9 @@ foreach ($v in $variants) {
         Write-Host "  ok  $($_.Name)"
     }
 }
+
+# Harta site-ului si robots.txt
+$items = ($urls | ForEach-Object { "  <url><loc>$_</loc></url>" }) -join "`n"
+$xml = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n$items`n</urlset>`n"
+[IO.File]::WriteAllText((Join-Path $root 'sitemap.xml'), $xml, $utf8)
+[IO.File]::WriteAllText((Join-Path $root 'robots.txt'), "User-agent: *`nAllow: /`nSitemap: ${siteUrl}sitemap.xml`n", $utf8)

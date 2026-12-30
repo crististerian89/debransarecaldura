@@ -6,7 +6,7 @@ $tmp = Join-Path ([IO.Path]::GetTempPath()) ('interlinks-' + [guid]::NewGuid())
 New-Item -ItemType Directory $tmp | Out-Null
 Get-ChildItem (Join-Path $root '_src\pages') -Filter *.html | ForEach-Object { Copy-Item (Join-Path $root $_.Name) $tmp }
 foreach ($i in 'css', 'js', 'images') { Copy-Item (Join-Path $root $i) $tmp -Recurse }
-foreach ($i in 'sitemap.xml', 'robots.txt', 'trimite.php') { Copy-Item (Join-Path $root $i) $tmp }
+foreach ($i in 'sitemap.xml', 'robots.txt', 'trimite.php', 'googlea0eef328328ade36.html') { Copy-Item (Join-Path $root $i) $tmp }
 Copy-Item (Join-Path $PSScriptRoot 'htaccess') (Join-Path $tmp '.htaccess')
 $zip = Join-Path $PSScriptRoot 'debransariradet-site.zip'
 $names = Get-ChildItem $tmp -Force | ForEach-Object Name

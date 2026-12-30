@@ -33,5 +33,4 @@ debransariradet.ro e găzduit în cPanel, în folderul `debransariradet.ro`. `_h
 - Fotografii reale din lucrări (opțional)
 ## Formularul de contact
 
-Cererile se trimit pe contact@debransaricaldura.ro prin FormSubmit (formsubmit.co), fără cont. Adresa e setată în `js/main.js` (`FORM_ENDPOINT`).
-La prima cerere, FormSubmit trimite pe acea adresă un email de activare. Până nu se apasă linkul din el, cererile nu sunt livrate.
+Cererile se trimit pe contact@debransaricaldura.ro prin `trimite.php`, care rulează doar pe găzduirea cPanel. Pe adresa de test de pe GitHub formularul nu trimite.

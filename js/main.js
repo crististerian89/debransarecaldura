@@ -54,9 +54,8 @@
     update();
   }
 
-  // Formular cerere ofertă: validare + trimitere pe email prin FormSubmit (site static, fără server).
-  // După activare, adresa de email se poate înlocui cu codul aleatoriu primit de la FormSubmit.
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/contact@debransaricaldura.ro';
+  // Formular cerere ofertă: validare + trimitere pe email prin trimite.php (pe găzduirea cPanel).
+  var FORM_ENDPOINT = 'trimite.php';
   var form = document.querySelector('[data-quote-form]');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -74,19 +73,10 @@
       var d = new FormData(form);
       if (d.get('_honey')) return; // robot
 
-      var payload = {
-        _subject: 'Cerere ofertă debranșare - ' + d.get('nume'),
-        _template: 'table',
-        _captcha: 'false',
-        'Nume': d.get('nume'),
-        'Telefon': d.get('telefon'),
-        'Email': d.get('email') || '-',
-        'Sector / zonă': d.get('sector'),
-        'Număr calorifere': d.get('calorifere') || '-',
-        'Interesat și de centrală pe gaz': d.get('centrala') ? 'da' : 'nu',
-        'Mesaj': d.get('mesaj') || '-'
-      };
-      if (d.get('email')) payload._replyto = d.get('email');
+      var payload = {};
+      ['nume', 'telefon', 'email', 'sector', 'calorifere', 'mesaj'].forEach(function (k) { payload[k] = d.get(k) || ''; });
+      payload.centrala = !!d.get('centrala');
+      payload.gdpr = !!d.get('gdpr');
 
       var btn = form.querySelector('button[type=submit]');
       var okBox = form.querySelector('.form-success');
@@ -103,7 +93,7 @@
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
         .then(function (res) {
-          if (!res.ok || String(res.body.success) === 'false') throw new Error(res.body.message || 'Eroare');
+          if (!res.ok || res.body.success !== true) throw new Error(res.body.message || 'Eroare');
           form.reset();
           okBox.classList.add('show'); okBox.focus();
           if (window.interlinksTrack) window.interlinksTrack('generate_lead');

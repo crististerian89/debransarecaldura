@@ -23,6 +23,10 @@ Site static (HTML, CSS, JS) pentru serviciile de debranșare de la termoficare a
    powershell -ExecutionPolicy Bypass -File .\serve.ps1
    ```
 
+## Găzduire
+
+debransariradet.ro e găzduit în cPanel, în folderul `debransariradet.ro`. `_hosting/pachet.ps1` creează arhiva care se încarcă acolo. `_hosting/htaccess` conține redirecționările.
+
 ## De completat
 
 - Programul de lucru, dacă vrei să apară pe site

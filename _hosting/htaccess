@@ -1,0 +1,34 @@
+# debransariradet.ro - site static Interlinks Services
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddType image/svg+xml .svg
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Validarea certificatului SSL nu se redirectioneaza
+RewriteRule ^\.well-known/ - [L]
+
+# O singura adresa: https, fara www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://debransariradet.ro%{REQUEST_URI} [R=301,L,NE]
+
+# Paginile site-ului WordPress vechi
+RewriteRule ^index\.php/contact/?$ /contact-debransare-caldura.html [R=301,L]
+RewriteRule ^index\.php/debransare-radet/?$ /servicii-debransare-radet.html [R=301,L]
+RewriteRule ^index\.php/despre-noi/?$ /firma-debransare-radet.html [R=301,L]
+RewriteRule ^index\.php/instalatii-gaze/?$ /servicii-debransare-radet.html#centrala [R=301,L,NE]
+RewriteRule ^index\.php/oferte/?$ /pret-debransare-radet.html [R=301,L]
+RewriteRule ^index\.php/privacy-policy/?$ /politica-de-confidentialitate.html [R=301,L]
+# doar cererile directe din browser, altfel "/" ar intra in bucla
+RewriteCond %{THE_REQUEST} \s/index\.(php|html)[\s?] [NC]
+RewriteRule ^index\.(php|html)$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|css|js)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
